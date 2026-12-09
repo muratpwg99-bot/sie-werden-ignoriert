@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sie werden ignoriert!</title>
+<meta name="description" content="Herzlich willkommen bei: Sie werden ignoriert! Offizieller Ignorier-Timer.">
+<meta property="og:title" content="🙉 Herzlich willkommen bei: Sie werden ignoriert!">
+<meta property="og:description" content="Sie sind hier gelandet, weil Sie Murat genervt haben. Der Timer läuft.">
+<meta property="og:type" content="website">
+<style>
+  :root{--bg:#0e1116;--card:#161b23;--fg:#f2f2f2;--mut:#8b93a1;--acc:#ff4d4d;--ok:#4ade80}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:28px 18px 48px;display:flex;justify-content:center}
+  .wrap{max-width:560px;width:100%}
+  .emoji{font-size:58px;text-align:center;animation:wob 2.4s ease-in-out infinite}
+  @keyframes wob{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+  .welcome{text-align:center;color:var(--mut);font-size:15px;margin:10px 0 2px}
+  h1{text-align:center;font-size:32px;line-height:1.15;margin:0 0 22px}
+  h1 span{color:var(--acc)}
+  .card{background:var(--card);border-radius:18px;padding:20px 20px 14px;margin-bottom:22px}
+  .card h2{font-size:16px;margin:0 0 12px;color:#dfe3ea}
+  ol{list-style:none;padding:0;margin:0;counter-reset:x}
+  li{counter-increment:x;display:flex;gap:12px;padding:9px 0;border-top:1px solid #222a35;font-size:15px;line-height:1.4;
+     opacity:0;transform:translateY(6px);animation:in .4s forwards}
+  li:first-child{border-top:none}
+  li::before{content:counter(x,lower-alpha) ")";color:var(--acc);font-weight:700;min-width:22px}
+  @keyframes in{to{opacity:1;transform:none}}
+  .tlabel{text-align:center;color:var(--mut);font-size:14px;margin-bottom:10px}
+  .timer{display:flex;gap:10px;justify-content:center}
+  .box{background:var(--card);border-radius:14px;padding:14px 8px;min-width:76px;text-align:center}
+  .num{font-size:40px;font-weight:700;font-variant-numeric:tabular-nums}
+  .lbl{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+  .bar{height:8px;background:var(--card);border-radius:8px;margin:20px 0 8px;overflow:hidden}
+  .fill{height:100%;background:var(--acc);width:0;transition:width 1s linear}
+  .status{text-align:center;color:var(--mut);font-size:14px;min-height:20px}
+  .msg{text-align:center;margin-top:18px;font-size:15px;color:#c9ced6;min-height:22px;transition:opacity .3s}
+  .done .num{color:var(--ok)}
+  @media (prefers-reduced-motion: reduce){li{opacity:1;transform:none;animation:none}.emoji{animation:none}}
+  .foot{text-align:center;color:#555d6a;font-size:12px;margin-top:34px}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <div class="emoji" id="emoji">🙉</div>
+  <p class="welcome">Herzlich willkommen bei:</p>
+  <h1><span>Sie werden ignoriert!</span></h1>
+
+  <div class="card">
+    <h2>Sie sind wahrscheinlich hier gelandet, weil Sie …</h2>
+    <ol id="reasons">
+      <li>Murat widersprochen haben. Mutig. Aber falsch.</li>
+      <li>Murat genervt haben. Auch nur ein bisschen zählt.</li>
+      <li>unnötig mit Murat diskutiert haben, obwohl er längst recht hatte.</li>
+      <li>eine Sprachnachricht über 2 Minuten geschickt haben.</li>
+      <li>„Hast du kurz Zeit?“ geschrieben haben. Er hatte keine.</li>
+      <li>dieselbe Frage dreimal gestellt haben, nur anders formuliert.</li>
+      <li>„Ich mein ja nur …“ gesagt haben.</li>
+      <li>ihm etwas erklärt haben, das er schon wusste. Er wusste es.</li>
+      <li>einfach generell existiert haben, als er keine Kapazität hatte. ADHS lässt grüßen.</li>
+    </ol>
+  </div>
+
+  <div class="tlabel" id="tlabel">Verbleibende Ignorier-Zeit</div>
+  <div class="timer">
+    <div class="box"><div class="num" id="h">00</div><div class="lbl">Std</div></div>
+    <div class="box"><div class="num" id="m">00</div><div class="lbl">Min</div></div>
+    <div class="box"><div class="num" id="s">00</div><div class="lbl">Sek</div></div>
+  </div>
+  <div class="bar"><div class="fill" id="fill"></div></div>
+  <div class="status" id="status"></div>
+  <div class="msg" id="msg"></div>
+
+  <div class="foot">Beschwerden werden gerne entgegengenommen und anschließend ignoriert.</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('#reasons li').forEach((li,i)=>li.style.animationDelay=(0.15+i*0.12)+'s');
+
+// Ende: ?until=HH:MM (Berliner Zeit), Standard 24:00 = heute Mitternacht
+const TZ='Europe/Berlin';
+function berlinOffsetMs(d){
+  const parts=new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour12:false,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(d);
+  const v=Object.fromEntries(parts.map(p=>[p.type,p.value]));
+  const asUTC=Date.UTC(+v.year,+v.month-1,+v.day,+v.hour%24,+v.minute,+v.second);
+  return asUTC-d.getTime();
+}
+function nextBerlin(hh,mm){
+  const now=new Date(), off=berlinOffsetMs(now);
+  const b=new Date(now.getTime()+off); // Berliner Wanduhr als UTC-Felder
+  let t=Date.UTC(b.getUTCFullYear(),b.getUTCMonth(),b.getUTCDate(),hh,mm,0)-off;
+  if(t<=now.getTime()) t+=86400000;
+  return t;
+}
+const q=new URLSearchParams(location.search);
+let [hh,mm]=(q.get('until')||'24:00').split(':').map(Number);
+if(!(hh>=0&&hh<=24)) hh=24; if(!(mm>=0&&mm<60)) mm=0;
+const end=nextBerlin(hh%24===0&&hh===24?0:hh, mm);
+const startKey='ign-start-'+end;
+let start=Number(localStorage.getItem(startKey));
+if(!start){start=Date.now();try{localStorage.setItem(startKey,start)}catch(e){}}
+$('tlabel').textContent=`Ignoriert bis ${String(hh%24).padStart(2,'0')}:${String(mm).padStart(2,'0')} Uhr – verbleibende Zeit`;
+
+const lines=["Nachrichten werden gelesen. Beantwortet? Mal sehen.","Blaue Haken sind nur Deko.","Bitte keine Sprachnachrichten. Die werden auch ignoriert.","Ihr Anliegen ist uns wichtig. Wirklich nicht.","Sie befinden sich in der Warteschlange: Platz 4.718.","Erneutes Schreiben verlängert die Wartezeit. Vermutlich."];
+let li=0;const rot=()=>{const el=$('msg');el.style.opacity=0;setTimeout(()=>{el.textContent=lines[li++%lines.length];el.style.opacity=1},300)};rot();setInterval(rot,5000);
+
+const pad=n=>String(n).padStart(2,'0');
+function tick(){
+  const now=Date.now(), left=Math.max(0,end-now), t=Math.floor(left/1000);
+  $('h').textContent=pad(Math.floor(t/3600)); $('m').textContent=pad(Math.floor(t%3600/60)); $('s').textContent=pad(t%60);
+  $('fill').style.width=Math.min(100,Math.max(0,(now-start)/(end-start)*100))+'%';
+  if(left===0){$('wrap').classList.add('done');$('emoji').textContent='📱';$('emoji').style.animation='none';$('status').textContent='Murat redet wieder mit Ihnen. Vielleicht.'}
+  else $('status').textContent='Ignorier-Modus aktiv';
+}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
