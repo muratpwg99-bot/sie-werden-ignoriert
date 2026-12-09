@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Es tut mir leid.</title>
+<meta name="description" content="Eine offizielle Entschuldigung von Murat. Bitte mit Fassung tragen.">
+<meta property="og:title" content="🥺 Murat möchte sich entschuldigen">
+<meta property="og:description" content="Offizielle Entschuldigung. Bitte nur einmal öffnen, er macht das nicht oft.">
+<meta property="og:type" content="website">
+<style>
+  :root{--bg:#fff7f3;--card:#ffffff;--fg:#2a1e1b;--mut:#8a7a75;--acc:#e8505b;--soft:#ffe3e0;--ok:#22a06b}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);overflow-x:hidden;
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:26px 18px 60px;display:flex;justify-content:center}
+  .wrap{max-width:540px;width:100%;position:relative;z-index:1}
+  .face{font-size:74px;text-align:center;animation:sad 3s ease-in-out infinite;cursor:pointer;user-select:none}
+  @keyframes sad{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(4px) rotate(-4deg)}}
+  .eyebrow{text-align:center;color:var(--mut);font-size:14px;margin:6px 0 2px;letter-spacing:.04em}
+  h1{text-align:center;font-size:40px;margin:0;color:var(--acc);letter-spacing:-.5px}
+  .small{text-align:center;color:var(--mut);font-size:13px;margin:4px 0 22px;min-height:18px}
+  .card{background:var(--card);border-radius:20px;padding:20px;margin-bottom:18px;box-shadow:0 6px 24px rgba(232,80,91,.08)}
+  .card h2{font-size:15px;margin:0 0 12px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+  /* loader */
+  .loadtxt{font-size:15px;min-height:22px;margin-bottom:10px}
+  .track{height:12px;background:var(--soft);border-radius:12px;overflow:hidden}
+  .fill{height:100%;width:0;background:linear-gradient(90deg,#ff8a8a,var(--acc));border-radius:12px;transition:width .5s ease}
+  /* letter */
+  .letter{display:none;font-size:16px;line-height:1.6}
+  .letter p{margin:0 0 12px}
+  .letter .sig{font-family:"Snell Roundhand","Segoe Script","Brush Script MT",cursive;font-size:30px;color:var(--acc);margin-top:6px}
+  .typed::after{content:"▍";color:var(--acc);animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  /* meter */
+  .meter{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin:14px 0 6px}
+  .meter b{color:var(--fg)}
+  /* fine print */
+  details{font-size:13px;color:var(--mut)}
+  summary{cursor:pointer;font-weight:600}
+  details ol{padding-left:18px;margin:8px 0 0}
+  details li{margin:4px 0}
+  /* buttons */
+  .q{text-align:center;font-size:20px;font-weight:700;margin:6px 0 16px}
+  .btns{position:relative;height:120px}
+  .btn{position:absolute;font:inherit;font-weight:700;border:none;border-radius:14px;padding:14px 26px;cursor:pointer;transition:transform .15s}
+  .yes{left:50%;top:10px;transform:translateX(-110%);background:var(--acc);color:#fff;font-size:17px}
+  .yes:active{transform:translateX(-110%) scale(.96)}
+  .no{left:50%;top:10px;transform:translateX(10%);background:#eee;color:#555;font-size:15px;transition:left .25s,top .25s,transform .25s}
+  .result{display:none;text-align:center;font-size:22px;font-weight:800;color:var(--ok);margin-top:6px}
+  .result small{display:block;font-size:14px;font-weight:500;color:var(--mut);margin-top:6px}
+  .foot{text-align:center;color:#b9aaa5;font-size:12px;margin-top:30px}
+  /* floating hearts / confetti */
+  .float{position:fixed;bottom:-40px;font-size:22px;pointer-events:none;z-index:0;animation:rise linear forwards}
+  @keyframes rise{to{transform:translateY(-115vh) rotate(var(--r));opacity:0}}
+  .conf{position:fixed;top:-20px;width:9px;height:14px;pointer-events:none;z-index:5;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+  @media (prefers-reduced-motion: reduce){.face{animation:none}.float{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="face" id="face" title="Nicht drücken">🥺</div>
+  <p class="eyebrow">Eine offizielle Mitteilung von Murat</p>
+  <h1>Es tut mir leid.</h1>
+  <p class="small" id="small">(Ja, wirklich. Wir sind auch überrascht.)</p>
+
+  <div class="card" id="loaderCard">
+    <h2>Entschuldigung wird vorbereitet</h2>
+    <div class="loadtxt" id="loadtxt">Stolz wird heruntergefahren …</div>
+    <div class="track"><div class="fill" id="lfill"></div></div>
+  </div>
+
+  <div class="card letter" id="letter">
+    <h2>Persönliches Schreiben</h2>
+    <div id="letterBody"></div>
+  </div>
+
+  <div class="card" id="meterCard" style="display:none">
+    <h2>Ehrlichkeits-Messung</h2>
+    <div class="meter"><span>Aufrichtigkeit</span><b id="sv">0 %</b></div>
+    <div class="track"><div class="fill" id="sfill"></div></div>
+    <div class="meter"><span>Hätte er es wieder getan?</span><b id="av">…</b></div>
+    <div class="meter"><span>Stolz noch übrig</span><b id="pv">…</b></div>
+    <details style="margin-top:12px">
+      <summary>Kleingedrucktes</summary>
+      <ol>
+        <li>Diese Entschuldigung gilt einmalig und ist nicht übertragbar.</li>
+        <li>Sie stellt kein Schuldeingeständnis dar. Technisch gesehen hatte er trotzdem recht.</li>
+        <li>Eine Wiederholung der Entschuldigung in persönlicher Form ist nicht vorgesehen.</li>
+        <li>Mit dem Öffnen dieser Seite gilt das Thema als erledigt.</li>
+        <li>Gültig bis zur nächsten Diskussion.</li>
+      </ol>
+    </details>
+  </div>
+
+  <div class="card" id="askCard" style="display:none">
+    <div class="q">Verzeihst du ihm?</div>
+    <div class="btns" id="btns">
+      <button class="btn yes" id="yes">Ja 💗</button>
+      <button class="btn no" id="no">Nein</button>
+    </div>
+    <div class="result" id="result">Entschuldigung angenommen! 🎉<small id="resSmall">Bitte nicht nochmal darüber reden.</small></div>
+  </div>
+
+  <div class="foot">Diese Entschuldigung wurde klimaneutral und unter großen inneren Schmerzen erstellt.</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// floating hearts
+const H=['💗','🥺','💐','🙏','💔','🩹'];
+function heart(){if(reduce)return;const e=document.createElement('div');e.className='float';e.textContent=H[Math.random()*H.length|0];
+  e.style.left=Math.random()*100+'vw';e.style.setProperty('--r',(Math.random()*80-40)+'deg');e.style.animationDuration=(6+Math.random()*5)+'s';
+  document.body.appendChild(e);setTimeout(()=>e.remove(),12000)}
+setInterval(heart,900);
+
+// face easter egg
+const faces=['🥺','😔','😢','😭','🫠','🥹'];let fi=0;
+$('face').onclick=()=>{$('face').textContent=faces[++fi%faces.length];$('small').textContent=['(Bitte nicht noch trauriger machen.)','(Okay, jetzt weint er.)','(Das war unnötig.)','(Er schmilzt.)','(Fast ein Lächeln.)','(Ja, wirklich. Wir sind auch überrascht.)'][fi%6];if(navigator.vibrate)navigator.vibrate(15)};
+
+const steps=[
+  ["Stolz wird heruntergefahren …",18],
+  ["Ego wird in den Flugmodus versetzt …",34],
+  ["Ausreden werden gelöscht (3.412 gefunden) …",52],
+  ["„Ich hatte aber recht“ wird unterdrückt …",68],
+  ["Warnung: Ego leistet Widerstand. Neuer Versuch …",61],
+  ["Ego erfolgreich überwältigt …",84],
+  ["Taschentücher werden bereitgestellt …",95],
+  ["Entschuldigung bereit.",100]
+];
+const letter=[
+  "Liebe/r du,",
+  "ich habe lange darüber nachgedacht. Ungefähr vier Minuten. Und ich bin zu dem Ergebnis gekommen:",
+  "Es tut mir leid.",
+  "Es tut mir leid, dass ich dich ignoriert habe. Es tut mir leid, dass ich „egal“ gesagt habe. Und es tut mir leid, dass ich dabei so entspannt auf meinem Stuhl gewippt habe.",
+  "Du bist mir nicht egal. Meistens. An guten Tagen sogar sehr selten egal.",
+  "Ich gelobe Besserung bis mindestens nächsten Dienstag.",
+  "In aufrichtiger Zerknirschung,"
+];
+async function type(el,text){
+  if(reduce){el.textContent=text;return}
+  el.classList.add('typed');
+  for(const ch of text){el.textContent+=ch;await sleep(ch===','||ch==='.'?120:18)}
+  el.classList.remove('typed');
+}
+(async()=>{
+  for(const [t,p] of steps){$('loadtxt').textContent=t;$('lfill').style.width=p+'%';await sleep(reduce?150:900)}
+  await sleep(400);$('loaderCard').style.display='none';
+  const L=$('letter');L.style.display='block';const B=$('letterBody');
+  for(const line of letter){const p=document.createElement('p');if(line==='Es tut mir leid.'){p.style.fontWeight='800';p.style.fontSize='19px';p.style.color='var(--acc)'}B.appendChild(p);await type(p,line);await sleep(reduce?0:250)}
+  const s=document.createElement('div');s.className='sig';s.textContent='Murat';B.appendChild(s);
+  await sleep(600);
+  $('meterCard').style.display='block';
+  let v=0;const target=97.3;
+  const iv=setInterval(()=>{v=Math.min(target,v+3.1);$('sv').textContent=v.toFixed(1).replace('.',',')+' %';$('sfill').style.width=v+'%';
+    if(v>=target){clearInterval(iv);$('av').textContent='Vielleicht 🤏';$('pv').textContent='2,7 %';}},40);
+  await sleep(1500);$('askCard').style.display='block';$('askCard').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+})();
+
+// runaway "Nein"
+const no=$('no'),box=$('btns');let dodges=0;
+const noTexts=['Nein','Sicher?','Wirklich?','Komm schon 🥺','Bitte?','Er hat geweint!','Das ist gemein','Okay, kein Nein mehr'];
+function dodge(e){if(e)e.preventDefault();dodges++;
+  const r=box.getBoundingClientRect();const w=no.offsetWidth,h=no.offsetHeight;
+  no.style.left=Math.random()*(r.width-w)+'px';no.style.top=Math.random()*(r.height-h)+'px';no.style.transform='none';
+  no.textContent=noTexts[Math.min(dodges,noTexts.length-1)];
+  if(dodges>=noTexts.length-1){no.style.transform='scale(.6)';no.style.opacity='.5'}
+  if(dodges>=noTexts.length+1){no.textContent='Ja 💗';no.style.background='var(--acc)';no.style.color='#fff';no.style.opacity='1';no.style.transform='none';no.onclick=accept;no.onmouseenter=null;no.ontouchstart=null}
+  if(navigator.vibrate)navigator.vibrate(10)}
+no.onmouseenter=dodge;no.ontouchstart=dodge;no.onclick=dodge;
+
+function confetti(){const C=['#e8505b','#ffb3b8','#ffd166','#22a06b','#7aa7ff','#c58cff'];
+  for(let i=0;i<120;i++){const c=document.createElement('div');c.className='conf';c.style.left=Math.random()*100+'vw';
+    c.style.background=C[i%C.length];c.style.animationDuration=(2+Math.random()*2.5)+'s';c.style.animationDelay=(Math.random()*.6)+'s';
+    c.style.borderRadius=Math.random()<.5?'50%':'2px';document.body.appendChild(c);setTimeout(()=>c.remove(),5500)}}
+function accept(){
+  $('btns').style.display='none';$('result').style.display='block';$('face').textContent='🥹';
+  $('small').textContent='(Er tut jetzt so, als wäre nie was gewesen.)';
+  $('resSmall').textContent=dodges>0?`Du hast ${dodges}× versucht, Nein zu drücken. Das wird er nie vergessen.`:'Bitte nicht nochmal darüber reden.';
+  if(!reduce)confetti();if(navigator.vibrate)navigator.vibrate([30,40,30]);
+}
+$('yes').onclick=accept;
+</script>
+</body>
+</html>
