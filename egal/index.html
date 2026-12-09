@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ist mir doch egal!</title>
+<meta name="description" content="Herzlich willkommen bei: Ist mir doch egal! Ihr Anliegen wurde geprüft und für egal befunden.">
+<meta property="og:title" content="🤷‍♂️ Herzlich willkommen bei: Ist mir doch egal!">
+<meta property="og:description" content="Ihr Anliegen wurde geprüft und für egal befunden.">
+<meta property="og:type" content="website">
+<style>
+  :root{--bg:#0e1116;--card:#161b23;--fg:#f2f2f2;--mut:#8b93a1;--acc:#f5b301;--low:#ff4d4d}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:28px 18px 48px;display:flex;justify-content:center}
+  .wrap{max-width:560px;width:100%}
+  .emoji{font-size:58px;text-align:center;animation:shrug 2s ease-in-out infinite}
+  @keyframes shrug{0%,100%{transform:translateY(0)}20%{transform:translateY(-10px)}40%{transform:translateY(0)}}
+  .welcome{text-align:center;color:var(--mut);font-size:15px;margin:10px 0 2px}
+  h1{text-align:center;font-size:32px;line-height:1.15;margin:0 0 22px;color:var(--acc)}
+  .card{background:var(--card);border-radius:18px;padding:20px 20px 14px;margin-bottom:22px}
+  .card h2{font-size:16px;margin:0 0 12px;color:#dfe3ea}
+  .row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid #222a35;font-size:15px;line-height:1.4;
+       opacity:0;transform:translateY(6px);animation:in .4s forwards}
+  .row:first-of-type{border-top:none}
+  .row b{color:var(--acc);white-space:nowrap;font-weight:700}
+  @keyframes in{to{opacity:1;transform:none}}
+  .stage{position:relative;max-width:320px;margin:0 auto 24px;padding-top:6px}
+  .cap{text-align:center;color:var(--mut);font-size:14px;margin-bottom:10px}
+  #murat{width:100%;border-radius:16px;display:block;transform-origin:50% 90%;cursor:pointer;
+         animation:enter .9s cubic-bezier(.2,1.4,.4,1) both}
+  #murat.ready{animation:lean 4s ease-in-out infinite}
+  #murat.yawn{animation:yawn .9s ease-in-out}
+  @keyframes enter{from{opacity:0;transform:translateY(60px) scale(.8)}to{opacity:1;transform:none}}
+  @keyframes lean{0%,100%{transform:rotate(0)}30%{transform:rotate(-4deg) translateX(-4px)}60%{transform:rotate(3deg) translateX(3px)}}
+  @keyframes yawn{50%{transform:scaleY(.92) scaleX(1.04)}}
+  .bubble{position:absolute;background:#fff;color:#111;font-size:14px;font-weight:700;padding:6px 12px;border-radius:14px;
+          box-shadow:0 4px 14px rgba(0,0,0,.35);opacity:0;white-space:nowrap;animation:pop 8s ease-in-out infinite}
+  .b1{top:12%;right:-6%;animation-delay:1s}
+  .b2{top:44%;left:-8%;animation-delay:3s}
+  .b3{bottom:16%;right:-4%;animation-delay:5s}
+  .b4{top:4%;left:4%;animation-delay:7s}
+  @keyframes pop{0%{opacity:0;transform:scale(.6)}5%,22%{opacity:1;transform:scale(1)}30%,100%{opacity:0;transform:scale(.9) translateY(-10px)}}
+  .meter{background:var(--card);border-radius:18px;padding:18px 20px}
+  .meter .lab{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;margin-bottom:8px}
+  .meter .lab b{color:var(--fg);font-variant-numeric:tabular-nums}
+  .track{height:12px;background:#0b0e13;border-radius:12px;overflow:hidden;margin-bottom:16px}
+  .fill{height:100%;border-radius:12px;transition:width 1.4s cubic-bezier(.3,1.4,.5,1)}
+  .egal .fill{background:var(--acc)}
+  .int .fill{background:var(--low)}
+  button{display:block;width:100%;margin-top:4px;font:inherit;font-weight:700;padding:14px;border:none;border-radius:14px;
+         background:var(--acc);color:#111;cursor:pointer}
+  button:active{transform:scale(.98)}
+  .answer{text-align:center;margin-top:14px;font-size:17px;min-height:26px;font-weight:600}
+  .foot{text-align:center;color:#555d6a;font-size:12px;margin-top:34px}
+  @media (prefers-reduced-motion: reduce){.row{opacity:1;transform:none;animation:none}.emoji,#murat{animation:none}.bubble.b1{opacity:1;animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="emoji">🤷‍♂️</div>
+  <p class="welcome">Herzlich willkommen bei:</p>
+  <h1>Ist mir doch egal!</h1>
+
+  <div class="card">
+    <h2>Ihr Anliegen wurde geprüft. Ergebnis:</h2>
+    <div class="row"><span>Sie haben ein Problem?</span><b>Egal.</b></div>
+    <div class="row"><span>Sie sind anderer Meinung?</span><b>Noch egaler.</b></div>
+    <div class="row"><span>Sie finden das unfair?</span><b>Egal³</b></div>
+    <div class="row"><span>„Aber Murat, hör doch mal zu …“</span><b>Nein.</b></div>
+    <div class="row"><span>Sie haben recht?</span><b>Trotzdem egal.</b></div>
+    <div class="row"><span>Es ist wirklich wichtig!</span><b>Ist es nicht.</b></div>
+    <div class="row"><span>Sie sind jetzt beleidigt?</span><b>Okay.</b></div>
+    <div class="row"><span>Sie schreiben gleich nochmal?</span><b>Siehe oben.</b></div>
+  </div>
+
+  <div class="cap">Murat, während Sie ihm Ihr Problem erklären:</div>
+  <div class="stage">
+    <img src="../murat.jpg" alt="Murat, maximal unbeeindruckt" id="murat">
+    <div class="bubble b1">Egal.</div>
+    <div class="bubble b2">Und?</div>
+    <div class="bubble b3">K.</div>
+    <div class="bubble b4">🥱</div>
+  </div>
+
+  <div class="meter">
+    <div class="lab egal"><span>Egal-o-Meter</span><b id="ev">0 %</b></div>
+    <div class="track egal"><div class="fill" id="ef" style="width:0"></div></div>
+    <div class="lab int"><span>Interesse an Ihrem Anliegen</span><b id="iv">0 %</b></div>
+    <div class="track int"><div class="fill" id="if" style="width:0"></div></div>
+    <button id="btn">Murat fragen, ob es ihn interessiert</button>
+    <div class="answer" id="ans"></div>
+  </div>
+
+  <div class="foot">Diese Seite wurde Ihnen mit maximaler Gleichgültigkeit präsentiert.</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.row').forEach((r,i)=>r.style.animationDelay=(0.15+i*0.12)+'s');
+setTimeout(()=>{$('ef').style.width='100%';$('ev').textContent='100 %';$('if').style.width='0.7%';$('iv').textContent='0,3 %'},700);
+const ans=["Nein.","Egal.","Hm? Was?","Ich hab's gelesen. Und es ist mir egal.","Frag morgen nochmal. Antwort bleibt egal.","Interessiert mich so sehr wie das Wetter in Usbekistan.","K.","Wow. Trotzdem egal.","Error 404: Interesse nicht gefunden."];
+let n=0;
+$('btn').onclick=()=>{
+  $('ans').textContent=ans[n++%ans.length];
+  const v=(Math.random()*0.4).toFixed(1).replace('.',',');
+  $('iv').textContent=v+' %';$('if').style.width=Math.max(0.5,parseFloat(v.replace(',','.')))+'%';
+  mu.classList.remove('yawn');void mu.offsetWidth;mu.classList.add('yawn');
+  if(navigator.vibrate)navigator.vibrate(20);
+};
+const mu=$('murat');
+mu.addEventListener('animationend',e=>{if(e.animationName==='enter')mu.classList.add('ready');if(e.animationName==='yawn')mu.classList.remove('yawn')});
+mu.addEventListener('click',()=>$('btn').click());
+</script>
+</body>
+</html>
