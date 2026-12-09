@@ -40,7 +40,22 @@
   .status{text-align:center;color:var(--mut);font-size:14px;min-height:20px}
   .msg{text-align:center;margin-top:18px;font-size:15px;color:#c9ced6;min-height:22px;transition:opacity .3s}
   .done .num{color:var(--ok)}
-  @media (prefers-reduced-motion: reduce){li{opacity:1;transform:none;animation:none}.emoji{animation:none}}
+  .stage{position:relative;max-width:320px;margin:0 auto;padding-top:6px}
+  #murat{animation:enter .9s cubic-bezier(.2,1.4,.4,1) both, chill 3.2s ease-in-out .9s infinite;transform-origin:50% 90%;cursor:pointer}
+  @keyframes enter{from{opacity:0;transform:translateX(-120%) rotate(-12deg)}to{opacity:1;transform:none}}
+  @keyframes chill{0%,100%{transform:rotate(-2.5deg) translateY(0)}50%{transform:rotate(2.5deg) translateY(-6px)}}
+  #murat.ready{animation:chill 3.2s ease-in-out infinite}
+  #murat.spin{animation:spin .8s ease-in-out}
+  @keyframes spin{to{transform:rotate(360deg) scale(1.05)}}
+  .bubble{position:absolute;background:#fff;color:#111;font-size:13px;font-weight:600;padding:6px 10px;border-radius:14px;
+          box-shadow:0 4px 14px rgba(0,0,0,.35);opacity:0;white-space:nowrap;animation:pop 6s ease-in-out infinite}
+  .b1{top:10%;right:-6%;animation-delay:1.2s}
+  .b2{top:42%;left:-8%;animation-delay:3.2s}
+  .b3{bottom:14%;right:-4%;animation-delay:5.2s}
+  @keyframes pop{0%{opacity:0;transform:scale(.6) translateY(6px)}6%,26%{opacity:1;transform:scale(1) translateY(0)}34%,100%{opacity:0;transform:scale(.9) translateY(-10px)}}
+  .zz{position:absolute;top:2%;left:52%;font-size:22px;opacity:0;animation:zz 3s ease-in 1.5s infinite}
+  @keyframes zz{0%{opacity:0;transform:translate(0,10px) scale(.6)}30%{opacity:1}100%{opacity:0;transform:translate(26px,-40px) scale(1.2)}}
+  @media (prefers-reduced-motion: reduce){li{opacity:1;transform:none;animation:none}.emoji{animation:none}#murat{animation:none}.bubble.b1{opacity:1;animation:none}}
   .foot{text-align:center;color:#555d6a;font-size:12px;margin-top:34px}
 </style>
 </head>
@@ -67,7 +82,13 @@
 
   <figure class="meme">
     <figcaption>Murat, während er Ihre Nachricht liest:</figcaption>
-    <img src="murat.jpg" alt="Murat, entspannt">
+    <div class="stage">
+      <img src="murat.jpg" alt="Murat, entspannt" id="murat">
+      <div class="bubble b1">✓✓ Gelesen</div>
+      <div class="bubble b2">🔕 Stumm</div>
+      <div class="bubble b3">😴 Später. Vielleicht.</div>
+      <div class="zz">💤</div>
+    </div>
   </figure>
 
   <div class="tlabel" id="tlabel">Verbleibende Ignorier-Zeit</div>
@@ -122,6 +143,11 @@ function tick(){
   else $('status').textContent='Ignorier-Modus aktiv';
 }
 tick();setInterval(tick,1000);
+// Antippen = er dreht sich einmal weg
+const mu=$('murat');
+mu.addEventListener('click',()=>{mu.classList.remove('spin');void mu.offsetWidth;mu.classList.add('spin');
+  if(navigator.vibrate)navigator.vibrate(30)});
+mu.addEventListener('animationend',e=>{if(e.animationName==='enter')mu.classList.add('ready');if(e.animationName==='spin')mu.classList.remove('spin')});
 </script>
 </body>
 </html>
