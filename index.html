@@ -27,6 +27,9 @@
   li:first-child{border-top:none}
   li::before{content:counter(x,lower-alpha) ")";color:var(--acc);font-weight:700;min-width:22px}
   @keyframes in{to{opacity:1;transform:none}}
+  .meme{margin:0 0 24px;text-align:center}
+  .meme img{width:100%;max-width:320px;border-radius:16px;display:block;margin:0 auto}
+  .meme figcaption{color:var(--mut);font-size:14px;margin-bottom:10px}
   .tlabel{text-align:center;color:var(--mut);font-size:14px;margin-bottom:10px}
   .timer{display:flex;gap:10px;justify-content:center}
   .box{background:var(--card);border-radius:14px;padding:14px 8px;min-width:76px;text-align:center}
@@ -61,6 +64,11 @@
       <li>einfach generell existiert haben, als er keine Kapazität hatte. ADHS lässt grüßen.</li>
     </ol>
   </div>
+
+  <figure class="meme">
+    <figcaption>Murat, während er Ihre Nachricht liest:</figcaption>
+    <img src="murat.jpg" alt="Murat, entspannt">
+  </figure>
 
   <div class="tlabel" id="tlabel">Verbleibende Ignorier-Zeit</div>
   <div class="timer">
